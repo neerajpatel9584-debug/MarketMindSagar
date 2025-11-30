@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketMind सागर</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #1e90ff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .subscription {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .business-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .business-card {
+            background-color: white;
+            border-radius: 10px;
+            width: 250px;
+            margin: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .business-card:hover {
+            transform: scale(1.05);
+        }
+
+        .business-card img {
+            width: 100%;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .business-card h3 {
+            margin: 10px;
+            font-size: 18px;
+        }
+
+        .business-card p {
+            margin: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .business-card button {
+            margin: 10px;
+            padding: 10px;
+            width: calc(100% - 20px);
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .business-card button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            background-color: #1e90ff;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Subscription Modal */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 10; 
+            padding-top: 100px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal button {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MarketMind सागर</h1>
+        <div class="subscription">
+            <button id="subscribeBtn">सब्सक्रिप्शन लें</button>
+        </div>
+        <p>अपने आस-पास के बिज़नेस और सर्विसेज़ की आसान लिस्टिंग</p>
+    </header>
+
+    <section class="business-list" id="businessList">
+        <!-- बिज़नेस कार्ड्स जावास्क्रिप्ट से आएंगे -->
+    </section>
+
+    <footer>
+        <p>© 2025 MarketMind सागर | सब्सक्रिप्शन उपलब्ध</p>
+    </footer>
+
+    <!-- Subscription Modal -->
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>सब्सक्रिप्शन पैकेज</h2>
+            <p>कस्टमर और बिज़नेस दोनों के लिए उपलब्ध।</p>
+            <p>₹499/महीना - सभी बिज़नेस और फीचर्स का एक्सेस</p>
+            <button onclick="alert('सब्सक्रिप्शन खरीद ली गई!')">सब्सक्रिप्शन लें</button>
+        </div>
+    </div>
+
+    <script>
+        // Fake Data - बिज़नेस लिस्ट
+        const businesses = [
+            { name: "बिज़नेस 1", img: "https://via.placeholder.com/250x150", desc: "यहाँ बिज़नेस 1 का छोटा विवरण।" },
+            { name: "बिज़नेस 2", img: "https://via.placeholder.com/250x150", desc: "यहाँ बिज़नेस 2 का छोटा विवरण।" },
+            { name: "बिज़नेस 3", img: "https://via.placeholder.com/250x150", desc: "यहाँ बिज़नेस 3 का छोटा विवरण।" },
+            { name: "बिज़नेस 4", img: "https://via.placeholder.com/250x150", desc: "यहाँ बिज़नेस 4 का छोटा विवरण।" }
+        ];
+
+        const businessList = document.getElementById('businessList');
+
+        businesses.forEach(biz => {
+            const card = document.createElement('div');
+            card.classList.add('business-card');
+            card.innerHTML = `
+                <img src="${biz.img}" alt="${biz.name}">
+                <h3>${biz.name}</h3>
+                <p>${biz.desc}</p>
+                <button onclick="bookService('${biz.name}')">संपर्क करें / बुक सर्विस</button>
+            `;
+            businessList.appendChild(card);
+        });
+
+        function bookService(name) {
+            alert(`${name} के लिए संपर्क/बुकिंग फीचर जल्दी ही उपलब्ध होगा।`);
+        }
+
+        // Subscription Modal
+        const modal = document.getElementById("subscriptionModal");
+        const btn = document.getElementById("subscribeBtn");
+        const span = document.getElementsByClassName("close")[0];
+
+        btn.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
